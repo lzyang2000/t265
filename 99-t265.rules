@@ -1,0 +1,4 @@
+# Intel RealSense T265: librealsense opens it through libusb (RSUSB backend), so both of its USB ids must be
+# writable by the user. 03e7:2150 is the T265 in its boot loader (before the firmware upload), 8087:0b37 after.
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="8087", ATTRS{idProduct}=="0b37", MODE="0666"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="03e7", ATTRS{idProduct}=="2150", MODE="0666"
